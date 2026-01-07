@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Form Builder</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="navbar">
+        <div class="nav-container">
+            <h1><a href="{{ url_for('dashboard') }}" class="nav-link">Form Builder</a></h1>
+            <div class="nav-links">
+                <a href="{{ url_for('dashboard') }}" class="nav-link">Dashboard</a>
+                <a href="{{ url_for('logout') }}" class="nav-link">Logout</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="container">
+        <div class="builder-header">
+            <div class="form-title-section">
+                <input type="text" id="form-name" placeholder="Form Name" value="{% if form %}{{ form.name }}{% endif %}">
+                <textarea id="form-description" placeholder="Description (optional)">{% if form %}{{ form.description }}{% endif %}</textarea>
+            </div>
+            <div class="builder-actions">
+                <button id="save-form" class="btn btn-primary">Save Form</button>
+                <button id="preview-toggle" class="btn btn-secondary">Preview</button>
+            </div>
+        </div>
+        
+        <div class="builder-layout">
+            <div class="builder-sidebar">
+                <h3>Add Field</h3>
+                <div class="field-types">
+                    <button class="field-type-btn" data-type="text">Text</button>
+                    <button class="field-type-btn" data-type="textarea">Textarea</button>
+                    <button class="field-type-btn" data-type="radio">Radio</button>
+                    <button class="field-type-btn" data-type="checkbox">Checkbox</button>
+                    <button class="field-type-btn" data-type="dropdown">Dropdown</button>
+                    <button class="field-type-btn" data-type="date">Date</button>
+                    <button class="field-type-btn" data-type="rating">Rating</button>
+                </div>
+            </div>
+            
+            <div class="builder-main">
+                <div id="fields-container" class="fields-container">
+                    <p class="empty-message">Add fields using the buttons on top</p>
+                </div>
+            </div>
+            
+            <div id="preview-panel" class="preview-panel hidden">
+                <h3>Preview</h3>
+                <div id="preview-container" class="preview-container"></div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        var formId = {% if form %}{{ form.id }}{% else %}null{% endif %};
+    </script>
+    <script src="{{ url_for('static', filename='js/form-builder.js') }}"></script>
+</body>
+</html>

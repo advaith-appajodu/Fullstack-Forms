@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<!-- This is the main dashboard where users see all their forms -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Form Builder</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- navbar -->
+    <div class="navbar">
+        <div class="nav-container">
+            <h1><a href="{{ url_for('dashboard') }}" class="nav-link">Form Builder</a></h1>
+            <div class="nav-links">
+                <a href="{{ url_for('dashboard') }}" class="nav-link">Dashboard</a>
+                <a href="{{ url_for('builder') }}" class="nav-link">Create Form</a>
+                <a href="{{ url_for('logout') }}" class="nav-link">Logout</a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- main content -->
+    <div class="container">
+        <div class="page-header">
+            <h2>My Forms</h2>
+            <a href="{{ url_for('builder') }}" class="btn btn-primary">Create New Form</a>
+        </div>
+        
+        <div class="forms-grid">
+            <!-- Check if there are any forms -->
+            {% if forms %}
+                {% for form in forms %}
+                <div class="form-card">
+                    <div class="form-card-header">
+                        <h3>{{ form.name }}</h3>
+                        <span class="form-status {% if form.is_active %}active{% else %}inactive{% endif %}">
+                            {% if form.is_active %}Active{% else %}Inactive{% endif %}
+                        </span>
+                    </div>
+                    <p class="form-description">{{ form.description or 'No description' }}</p>
+                    <div class="form-card-meta">
+                        <span>Created: {{ form.date_created.strftime('%Y-%m-%d') }}</span>
+                        <span>Responses: {{ form.response_count }}</span>
+                    </div>
+                    <div class="form-card-actions">
+                        <a href="{{ url_for('builder', id=form.id) }}" class="btn btn-sm btn-secondary">Edit</a>
+                        <a href="{{ url_for('view_form', form_id=form.id) }}" class="btn btn-sm btn-secondary" target="_blank">View</a>
+                        <a href="{{ url_for('view_responses', form_id=form.id) }}" class="btn btn-sm btn-primary">Responses</a>
+                        <button type="button" class="btn btn-sm toggle-status-btn {% if form.is_active %}btn-warning{% else %}btn-success{% endif %}" 
+                                data-form-id="{{ form.id }}" 
+                                data-current-status="{{ 'active' if form.is_active else 'inactive' }}">
+                            {% if form.is_active %}Deactivate{% else %}Activate{% endif %}
+                        </button>
+                        <button type="button" class="btn btn-sm btn-danger delete-form-btn" data-form-id="{{ form.id }}" data-form-name="{{ form.name }}">Delete</button>
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="empty-state">
+                    <p>No forms yet. Create your first form!</p>
+                    <a href="{{ url_for('builder') }}" class="btn btn-primary">Create Form</a>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+    
+    <script src="{{ url_for('static', filename='js/dashboard-page.js') }}"></script>
+</body>
+</html>
